@@ -11,12 +11,6 @@
 	<!-- <?xml-stylesheet type="text/xsl" href="rfc2629.xslt" ?> --> 
 	<!-- This third-party XSLT can be enabled for direct transformations in XML processors, including most browsers -->
 	
-	<!DOCTYPE rfc [
-	  <!ENTITY nbsp    "&#160;">
-	  <!ENTITY zwsp   "&#8203;">
-	  <!ENTITY nbhy   "&#8209;">
-	  <!ENTITY wj     "&#8288;">
-					]>
 	
 	<!-- Extra statement used by XSLT processors to control the output style. -->
 	<?xml-stylesheet type='text/xsl' href='rfc2629.xslt' ?>
@@ -26,90 +20,43 @@
 	     An alternative position is just inside the rfc elelment as noted below. -->
 	<!-- Some of the more generally applicable PIs that most I-Ds might want to use -->
 	<!-- Try to enforce the ID-nits conventions and DTD validity -->
-	<?rfc strict="yes" ?>
-	<!-- Items used when reviewing the document -->
-	<!-- Controls display of <cref> elements -->
-	<?rfc comments="yes" ?>
-	<!-- When no, put comments at end in comments section,
-	     otherwise, put inline -->
-	<?rfc inline="yes" ?>
-	<!-- When yes, insert editing marks: editing marks consist of a 
-	     string such as <29> printed in the blank line at the 
-	     beginning of each paragraph of text. -->
-	<?rfc editing="no" ?>
-	<!-- Create Table of Contents (ToC) and set some options for it.  
-	     Note the ToC may be omitted for very short documents,but idnits insists on a ToC 
-	     if the document has more than 15 pages. -->
-	<?rfc toc="yes"?>
-	<?rfc tocompact="yes"?>
-	<!-- If "yes" eliminates blank lines before main section entries. -->
-	<?rfc tocdepth="3"?>
-	<!-- Sets the number of levels of sections/subsections... in ToC.
-	   Can be overridden by 'toc="include"/"exclude"' on the section
-	   element-->
-	<!-- Choose the options for the references. 
-	     Some like symbolic tags in the references (and citations) and others prefer 
-	     numbers. The RFC Editor always uses symbolic tags.
-	     The tags used are the anchor attributes of the references. -->
-	<?rfc symrefs="yes"?>
-	<?rfc sortrefs="yes" ?>
-	<!-- If "yes", causes the references to be sorted in order of tags.
-				 This doesn't have any effect unless symrefs is "yes"
-	          also. --> 
-	<!-- These two save paper: Just setting compact to "yes" makes savings by not starting each 
-	     main section on a new page but does not omit the blank lines between list items. 
-	     If subcompact is also "yes" the blank lines between list items are also omitted. -->
-	<?rfc compact="yes" ?>
-	<?rfc subcompact="no" ?>
-	<!-- end of list of popular I-D processing instructions -->
-	
-	<!-- Information about the document.
-	     category values: std, bcp, info, exp, and historic
-	     For Internet-Drafts, specify attribute "ipr".
-	         original ipr values are: full3978, noModification3978, noDerivatives3978), 
-	         2008 IETF Trust versions: trust200811, noModificationTrust200811, noDerivativeTrust200811
-	         2009/Current: trust200902, noModificationTrust200902, noDerivativesTrust200902, pre5378Trust200902
-	     Also for Internet-Drafts, you must specify a value for attributes "docName" which is 
-	        typically the file name under which it is filed but need not be.
-	     If relevant, "iprExtract" may be specified to denote the anchor attribute value of a
-	        section that can be extracted for separate publication, it is only useful when the value
-	        of "ipr" does not give the Trust full rights.
-	     "updates" and "obsoletes" attributes can also be specified here, their arguments are
-	        comma-separated lists of RFC numbers (just the numbers) -->
-	<rfc
-	  xmlns:xi="http://www.w3.org/2001/XInclude"
-	  category="info"
-	  docName="draft-livingood-low-latency-deployment-16"
-	  ipr="trust200902"
-	  obsoletes=""
-	  updates=""
-	  submissionType="independent"
-	  xml:lang="en"
-	  version="3">
-	
+<rfc
+  xmlns:xi="http://www.w3.org/2001/XInclude"
+  category="info"
+  docName="draft-livingood-low-latency-deployment-17"
+  ipr="trust200902"
+  submissionType="independent"
+  xml:lang="en"
+  version="3"
+  tocInclude="true"
+  tocDepth="3"
+  symRefs="true"
+  sortRefs="true">
+
+
 	
 	  <!-- ***** FRONT MATTER ***** -->
 	
 	  <front>
 	
 	    <title abbrev="ISP Dual Queue Observations">ISP Dual Queue Networking Deployment Observations</title>
-	    <seriesInfo name="Internet-Draft" value="draft-livingood-low-latency-deployment-16"/>
+	    <seriesInfo name="Internet-Draft" value="draft-livingood-low-latency-deployment-17"/>
 	
 	    <!-- add 'role="editor"' below for the editors if appropriate -->
 	    <author fullname="Jason Livingood" initials="J" surname="Livingood">
 		   <organization>
-	           Comcast
+	           Independent
 	       </organization>
 	      <address>
 	        <postal>
 	          <city>Philadelphia</city> <region>PA</region>
 	          <country>USA</country>
 	        </postal>
-	        <email>jason_livingood@comcast.com</email>
+	        <email>jason@thelivingoods.com</email>
 	      </address>
 	    </author>
 	
-	    <date month="April" day="17" year="2026"/>
+	    <date month="December" day="30" year="2026"/>
 	
 	    <!-- Meta-data Declarations -->
 	    <!-- WG name at the upper left corner of the doc,
@@ -142,12 +89,12 @@
 	      document are to be interpreted as described in
 		  <xref target="RFC2119">RFC 2119</xref>.</t> -->
 
-	    <section title="Introduction">
+	    <section><name>Introduction</name>
 			    
 		<t>The IETF's Transport and Services Working Group (TSVWG) has finalized RFCs for Low Latency, 
 		Low Loss, Scalable Throughput (L4S) and Non-Queue-Building (NQB) per hop behavior <xref target="RFC9330"/> 
 		<xref target="RFC9331"/> <xref target="RFC9332"/> <xref target="RFC9435"/>
-		<xref target="I-D.ietf-tsvwg-l4sops"/> <xref target="I-D.ietf-tsvwg-nqb"/>. These documents do a good 
+		<xref target="RFC9956"/>. These documents do a good 
 		job of describing a new architecture and protocol for deploying low latency networking. 
 		But as is normal for many such standards, especially new or experimental ones, certain deployment decisions 
 		are ultimately left to implementers.</t>
@@ -155,17 +102,18 @@
 		<t>This document explores some of the key deployment decisions and makes suggestions that may help drive adoption 
 		by network operators and application developers. These decisions are not inherent to L4S and NQB per se, 
 		but are decisions that can change depending upon differing technical, regulatory, business or other 
-		requirements. This document suggests that certain specific deployment decisions - based on observations from the world's first large scale deployment - that can help
-		maximize the value of low latency networking to end users, network operators, and application developers.</t> 
+		requirements. The suggestions pertaining to specific deployment decisions are based on observations from the 
+		world's first large scale deployment, with decisions itended to help maximize the value of low latency 
+		networking to end users, network operators, and application developers.</t> 
 		
 		<t>For additional background on latency and why latency matters to the Internet, please 
         read <xref target="BITAG"/>.</t>
 	
 	    
-	    <section title="A Different Understanding of Application Needs">
+	    <section><name>A Different Understanding of Application Needs</name>
 		    <t>In the course of working to improve the responsiveness of network protocols, the IETF 
-			    concluded with their L4S and NQB work that there were two main types of traffic 
-			    and that these two traffic types could benefit from having separate network processing queues 
+			    concluded with their L4S and NQB work that there were two main types of best effort traffic 
+			    and that these two best effort traffic types could benefit from having separate network processing queues 
 			    in order to improve the way the performance of delay-sensitive and/or interactive applications. 
 				Introducing a new queue enables incremental development of a new standard 
 				rather than changing existing congestion control algorithms for existing traffic on all networks, hosts, and clients - which would be complex.</t>
@@ -174,6 +122,11 @@
 				system update or uploading files to a cloud backup. This type of traffic is not delay-sensitive, at least on a millisecond level 
 				basis. The other type of traffic is real-time, 
 				interactive traffic that is latency-sensitive, such as video conferencing, gaming, and artificial intelligence (AI) interactions.</t>
+
+				<t>As a minor note on related work that predates dual queue networking, the IETF described an experimental less than best effort transport approach in <xref target="RFC6871"/>, 
+				called Low Extra Delay Background Transport (LEDBAT).
+				This describes a congestion control algorithm for bulk background transfers that are not delay-sensitive, such as operating system updates. LEDBAT traffic uses the classic queue in 
+				a dual-queue-capable network.</t>
 			    
 				<t>The value of dual queue networking (simply "low latency networking" hereafter) 
 				seems potentially good, and at least one major ISP has deployed it <xref target="Comcast"/>. 
@@ -217,8 +170,8 @@
 
 		</section>
 		
-		<section title="New Thinking on Low Latency Packet Processing" anchor="NewThinking">			
-			<t>L4S does *not* provide low latency in the same way as previous technologies like DiffServ Quality 
+		<section anchor="NewThinking"><name>New Thinking on Low Latency Packet Processing</name>			
+			<t>L4S does *not* provide low latency in the same way as previous technologies like Diffserv Quality 
 			of Service (QoS). That prior 
 			QoS approach used packet prioritization, where it was possible to assign a higher 
 			relative priority to certain application traffic, such as Voice over IP (VoIP) telephony. This approach 
@@ -237,10 +190,10 @@
 			
 		</section>
 
-	<section title="Application Performance Benefits" anchor="Benefits">			
+	<section anchor="Benefits"><name>Application Performance Benefits</name>			
 			<t>The benefits of low latency networking to end user applications, especially interactive ones, is significant. In the Comcast network in 
 			the United States, this technology is deployed to over ten million homes as of January 2026. That encompasses over 300 million end user devices, 
-			based on the typical number of devices on a user Local Area Network (LAN). Comcast has shared in many IETF meeting presentations the data 
+			based on the typical number of devices on a user Local Area Network (LAN). Comcast has presented data 
 			showing latency and jitter reductions (such as in <xref target="IETF-122-Slides"/>). At a high level, 99th percentile loaded 
 			latency for downstream traffic declined from ~65 ms to ~33 ms from implementation of downstream Active Queue Management (AQM) on the Cable Modem Termination System (CMTS). 
 			The new low latency queue (for L4S and NQB) further lowered downstream loaded latency to ~18 ms and upstream loaded latency to ~20 ms. The DOCSIS link layer itself in the 
@@ -261,13 +214,13 @@
         <!--  END MAJOR SECTION --> 
         <!--  START NEW MAJOR SECTION --> 
 	    
-	    <section title="Key Low Latency Networking Concepts">
+	    <section><name>Key Low Latency Networking Concepts</name>
 
         <t>In the past, many thought that the only way to improve application quality was via more bandwidth or 
 		by using QoS priority. The advent of low latency networking enables a re-examination of those approaches. It was also thought that networks and applications had to choose 
 		between either high throughput or low delay - but dual queue low latency demonstrates that both can be achieved simultaneously.</t>
 	    
-			<section title="Throughput is Bounded by Congestion Control Algorithms">
+			<section><name>Throughput is Bounded by Congestion Control Algorithms</name>
 		    	<t>The Mathis Equation <xref target="Mathis"/> explains how throughput is bounded in the Reno congestion control algorithm that was in use at that time. Reflections on 
                 this approach were published later and hint at the potential for new approaches like those explored in this document <xref target="Mathis-Reflections"/>.</t>
 
@@ -347,7 +300,7 @@
 
 	    	</section>	
 
-			<section title="Best Effort Priority">
+			<section><name>Best Effort Priority</name>
 		    	<t>Low latency traffic is not prioritized over other 
 				(best effort priority) "classic" Internet traffic. This best effort approach stands 
 				in contrast to prior differential quality of service (QoS) approaches or to what has been discussed 
@@ -367,10 +320,10 @@
 				due to the particulars of how the IEEE 802.11 wireless protocol <xref target="IEEE"/> functions 
 				at the current time - see <xref target="RFC8325"/>. Some user access points 
 				may prioritize certain traffic (such as gaming) and some traffic such as NQB may use the 
-				AC_VI Wi-Fi link layer queue <xref target="I-D.ietf-tsvwg-nqb"/>.</t>
+				AC_VI Wi-Fi link layer queue <xref target="RFC9956"/>.</t>
 	    	</section>
 	    
-			<section title="Shared Capacity">
+			<section><name>Shared Capacity</name>
 		    	<t>Low latency networking flows do not get access to greater capacity than "classic" flows. 
 				Thus, a user's total provisioned or permitted capacity on an ISP access network link is 
 				shared between both classic and low latency queues. This removes an incentive to game the system through low latency 
@@ -382,14 +335,14 @@
 	    	</section>
 
 	    	
-	    	<section title="Access-Agnostic">
+	    	<section><name>Access-Agnostic</name>
 		    	<t>Low latency networking can be implemented in a 
 					variety of network technologies. For example in access network technologies this could be 
 					implemented in DOCSIS <xref target="LLD"/>, 5G <xref target="Ericsson"/>, 
 					PON <xref target="CTI"/>, WiFi, Low Earth Orbit (LEO) satellite and many other types of networks.</t>
 	    	</section>
 
-		<section title="End-to-End Diagram"> 
+		<section><name>End-to-End Diagram</name> 
 		<t>This diagram shows an example of the end-to-end path for two different user devices; one phone connected to the home WiFi network and one PC 
 		connected via Ethernet to the home LAN. Along this full path, L4S or NQB marks must be able to pass between an application on a client device and 
 		an application server. While in theory dual queue low latency networking can be implemented on any of the routers on this path or the access point, 
@@ -485,14 +438,14 @@
         <!--  END MAJOR SECTION --> 
         <!--  START NEW MAJOR SECTION --> 
 
-        <section title="Application Developer Implementation Suggestions">
+        <section><name>Application Developer Implementation Suggestions</name>
         <t>Application developers need to add L4S or NQB packet marking to their application, which will usually depend 
         upon the capabilities of a device's operation system (OS) or a software development kit (SDK) 
         <xref target="Apple"/> that the OS developer makes available. When L4S is used, the application will 
         also need to support the appropriate marking and implement a responsive congestion 
         controller.</t>
 
-        <section title="Delivery Infrastructure for L4S">
+        <section><name>Delivery Infrastructure for L4S</name>
         <t>Since L4S uses the Explicit Congestion Notification (ECN) field of the packet header, to ensure 
         ECN works end-to-end, application developers need to be certain that their servers, datacenter routers, 
         and any transit, cloud provider, or content delivery network (CDN) server involved in their application 
@@ -505,8 +458,8 @@
         of <xref target="RFC9330"/> and Section 4.3 of <xref target="RFC9331"/> for more information about this.</t>
         </section>
 
-        <section title="Delivery Infrastructure for NQB">
-        <t>NQB uses the DSCP-45 code point in the DiffServ part of the packet header to ensure 
+        <section><name>Delivery Infrastructure for NQB</name>
+        <t>NQB uses the DSCP-45 code point in the Diffserv part of the packet header to ensure 
         NQB works end-to-end. To achieve end-to-end marking, application developers need to be certain that their servers, datacenter routers, 
         and any transit, cloud provider, or content delivery network (CDN) server involved in their application 
         is not altering or bleaching (removing) a DSCP-45 mark. The server does not need to run 
@@ -515,13 +468,13 @@
         policy for NQB to work end-to-end (in contrast, ECN is rarely bleached).</t>
         </section>
 
-        <section title="Only Mark Delay-Sensitive Traffic for L4S or NQB">
+        <section><name>Only Mark Delay-Sensitive Traffic for L4S or NQB</name>
         <t>It may seem tempting to mark all traffic for L4S or NQB handling, but it may not help in all cases. 
 		For example, a video gaming service may benefit from using L4S or 
         NQB for real-time controller inputs and gameplay.</t>    
         </section>
 
-        <section title="Consider Application Needs in Choosing L4S vs. NQB"> 
+        <section><name>Consider Application Needs in Choosing L4S vs. NQB</name> 
 
         <t>Determine whether your application needs "sparse" flows or "congestion-controlled" (higher capacity) 
         flows. Sparse flows that are latency sensitive should be marked as NQB (thus DSCP-45). This may be things 
@@ -533,7 +486,7 @@
         video stream or a video conference session from Standard Definition (SD) to 4K quality.</t>
         </section>
 
-		<section title="Example: iOS Application for L4S"> 
+		<section><name>Example: iOS Application for L4S</name> 
 
         <t>Implementations will vary depending upon variables such as server operating system, transport and application protocols, and client software and operating system. To use the example of an 
 		Apple device such as an iPhone, running iOS, L4S support is built into iOS by default <xref target="L4S-Testing"/>. If the developer uses the QUIC protocol, they can use "URLSession" <xref target="URLSession"/> 
@@ -545,7 +498,7 @@
         <!--  END MAJOR SECTION --> 
         <!--  START NEW MAJOR SECTION --> 
 
-	    <section title="ISP Implementation Suggestions">
+	    <section><name>ISP Implementation Suggestions</name>
 		    
 		    <t>Like any network or system, good deployment design decisions matter. In the context of deploying 
 			low latency networking in an ISP network, 
@@ -569,7 +522,7 @@
 			ensuring that DSCP-45 traffic is treated as best effort priority like regular internet traffic.</t>
         
         
-        <section title="Allow ECN Across Network Boundaries">
+        <section><name>Allow ECN Across Network Boundaries</name>
         <t>Traffic sent to a peer network marked with ECT(1) or CE in the ECN header must pass to that peer 
         without altering or removing the ECT(1) or CE marking (see exception below). Traffic FROM peers marked 
         with ECT(1) or CE in the ECN header must be allowed to enter the network without altering or removing 
@@ -583,11 +536,11 @@
         </section>
         
 
-        <section title="Allow DSCP-45 Across Network Boundaries">
+        <section><name>Allow DSCP-45 Across Network Boundaries</name>
         <t>Traffic sent to a peer network marked with DSCP value 45 must pass to that peer without 
 		altering or removing the DSCP 45 marking (see exception below). Traffic FROM peers marked with 
 		DSCP value 45 must be allowed to enter the network without altering or removing the DSCP 45 
-		marking (see exception below). The end-to-end integrity of the DSCP-45 mark is explored in Section 6.4 of <xref target="I-D.ietf-tsvwg-nqb"/>.</t>
+		marking (see exception below). The end-to-end integrity of the DSCP-45 mark is explored in Section 6.4 of <xref target="RFC9956"/>.</t>
 
 		<t>Some networks may use DSCP 45 for internal purposes other than NQB within 
 		their network. In these cases, the peer using DSCP 45 for other purposes is responsible for 
@@ -596,19 +549,19 @@
 		
         </section>
 
-		<section title="Last Mile Network (Access Network)">
+		<section><name>Last Mile Network (Access Network)</name>
         
         <t>There are two hops of interest in the last mile access network. One will be a point of user aggregation, such as a Cable 
         Modem Termination System (CMTS) or Optical Line Terminal (OLT). The second is at the user location, such as a Cable Modem (CM) 
         or Optical Network Unit (ONU), both of which are example of CPE.</t>
         
        <t>In these two queues, ISPs should consider using the optional Queue Protection function 
-	   <xref target="I-D.ietf-tsvwg-nqb"/> <xref target="I-D.briscoe-docsis-q-protection"/>. This can 
+	   <xref target="RFC9956"/> <xref target="RFC9957"/>. This can 
 	   potentially detect mismarking and take corrective action as needed.</t>
 
         </section>
         
-        <section title="Customer Premise Equipment (Customer Edge)">
+        <section><name>Customer Premise Equipment (Customer Edge)</name>
 
         <t>In most residential Internet services, there are typically two equipment modes. One is a very simple CPE that hands off from 
         the ISP's access network (i.e., DSL, 5G, DOCSIS, PON) and provides the customer with an Ethernet interface and IP address(es). 
@@ -621,7 +574,7 @@
         home network that they desire. The cases explored below are commonplace but may not apply to all networks.</t>
            
 		<t>In some cases, dual queue networking and associated packet marking is supported up to the ISP's demarcation point - 
-                such as in a cable modem. Packet markings should pass from such a demarcation point to 
+                such as in a cable modem. ISPs should ensure that packet markings can pass from such a demarcation point to 
                 any attached customer-administered CPE, such as a router or wireless access point. That enables a 
 				customer-administered router to implement dual queue networking, rather that it only being possible with 
 				ISP-administered CPE.</t>
@@ -635,13 +588,13 @@
 
         </section>
         
-        <section title="Inside the Home - Customer Local Area Network (LAN)">
+        <section><name>Inside the Home - Customer Local Area Network (LAN)</name>
 
         <t>As noted above with the mention of an integrated wireless gateway, the CPE and router/wireless network 
         gear is integrated into a single CPE device. Even though these are functionally in one piece of hardware, we can 
         think of the wide area network interface and local area network as functionally separate for purposes of this analysis.</t>
 
-        <section title="802.11 WiFi Queuing">
+        <section><name>802.11 WiFi Queuing</name>
 				<t>As noted above with respect to prioritization of packets in the ISP network, all packets should be 
 				handled with the same best effort priority in the ISP access network and on the internet. In a user's home 
 				Wi-Fi (wireless) local area network (WLAN) this is more complicated, 
@@ -652,7 +605,7 @@
 				Category" values. At the current time, these queues are AC_BK (Background), AC_BE (Best Effort), 
 				AC_VI (Video), and AC_VO (Voice).</t>
 
-				<t>As explored in Section 7.3 of <xref target="I-D.ietf-tsvwg-nqb"/>, packets in the low latency queue 
+				<t>As explored in Section 7.3 of <xref target="RFC9956"/>, packets in the low latency queue 
 				may be expected to be marked for the best effort (AC_BE) or video (AC_VI) wireless queue. In some situations, such as a 
 				user-owned wireless access point or CPE, it may not be possible for the user to select which wireless 
 				queue is used. In cases where the CPE is ISP-administered, selecting a specific wireless queue may be 
@@ -664,7 +617,7 @@
 
 			</section>
 
-		<section title="Packet Loss Effects">
+		<section><name>Packet Loss Effects</name>
 		<t>As networks implement low latency networking, including L4S, NQB, and new forms of AQM, they may notice 
 		somewhat less packet loss. This is because applications now have new signals, such as a CE mark, to signal congestion. This signal 
 		is faster than the typical TCP packet loss mechanism.</t>
@@ -687,7 +640,7 @@
 		</section>
 
 
-        <section title="Avoid Middleboxes">
+        <section><name>Avoid Middleboxes</name>
         <t>As noted in <xref target="Tussle"/> there has always been a tension in the end-to-end model between how 
         much intelligence and processing takes place along the end-to-end path inside of a network and how much 
         takes place at the end of the network in servers and/or end user client devices and software. In this new 
@@ -741,39 +694,44 @@
         <!--  END MAJOR SECTION --> 
         <!--  START NEW MAJOR SECTION --> 
 
-	    <section title="IANA Considerations">
+	    <section><name>IANA Considerations</name>
 		  <t>RFC Editor: Please remove this section before
 			 publication.</t>
 	      <t>This memo includes no requests to or actions for IANA.</t>
 	    </section>
 
-			<section title="Security Considerations">
+			<section><name>Security Considerations</name>
 		  <t>The key security consideration relates to access to capacity by flows using a low latency queue when those flows 
 		  do not follow the guidelines or L4S or NQB behavior. If flows mark for low latency queue treatment but are not correctly 
-		  rate-responsive or low bitrate, then there is a potential risk that they may disrupt the low latency goal of the 
+		  rate-responsive or low bitrate, then there is a potential risk that they may disrupt the low latency design goal of the 
           low latency queue. <xref target="RFC9331"/> introduces a Queue Protection function to mitigate this risk. More can be learned 
-          about this in Section 5.2 of <xref target="I-D.ietf-tsvwg-nqb" section="5.2" relative="section-5.2"/>.</t>
+          about this in Section 5.2 of <xref target="RFC9956" section="5.2" relative="section-5.2"/>.</t>
 
 		  <t>The necessity of Queue Protection (also referred to as Traffic Protection) remains in debate, with some firmly 
           believing it is necessary but others 
 		  believing that it is not needed. The latter 
 		  view is that application developers have a natural incentive to correctly mark their traffic, because to 
 		  do otherwise would worsen the Quality of Experience (QoE) for their users. In that line of thinking, if a 
-		  developer mismarks, they and/or their users will notice, and they will fix that error. It is 
+		  developer mismarks, they and/or their users will notice, and they will fix that error.</t> 
+		  
+		  <t>It is 
 		  also conceivable that malicious software could be operating on a user's device or home network and that 
 		  malicious software could try to send so much traffic to the low latency queue that the queue or both 
 		  queues become unusable. This is quite similar to other "traditional" denial of service (DoS) attacks, so it 
 		  does not necessarily seem unique to low latency networking. But due to the possibility of this occurring, and 
 		  low latency networking being such a new approach, it seems prudent to implement Queue Protection.</t>
+
+		  <t>There are no known harms from a user maliciously mismarking on other users, other than via a DoS noted 
+		  above that is not unique to L4S or NQB.</t>
 	    </section>
 
-	    <section title="Acknowledgements">
-			<t>Thanks to Bob Briscoe, Stuart Cheshire, Gorry Fairhust, Mat Ford, Vidhi Goel, Mirja Kuhlewind, Eliot Lear, 
+	    <section><name>Acknowledgements</name>
+			<t>Thanks to Bob Briscoe, Stuart Cheshire, Gorry Fairhust, Mat Ford, Vidhi Goel, Mirja Kuhlewind, 
 			Matt Mathis, Sebastian Moeller, Sebnem Ozer, Jim Rampley, Dan Rice, Jason Schnitzer, Greg Skinner, Joe Touch, 
             Greg White, and Yiannis Yiakoumis for their review and feedback on this document and related presentations.</t>
 		</section>
 	    
-	    <section title="Revision History">
+	    <section><name>Revision History</name>
 		  <t>RFC Editor: Please remove this section before
 			 publication.</t>
 	      <t>v00: First draft</t>
@@ -781,24 +739,20 @@
 		  <t>v02: Incorporate feedback from the TSVWG mailing list</t>
 		  <t>v03: Final feedback from TSVWG and prep for sending to ISE</t>
 		  <t>v04: Refresh expiration before major revision</t>
-          <t>v05: Changes from Greg Skinner and Eliot Lear</t>
-          <t>v06: More changes from Eliot Lear</t>
-          <t>v07: More changes from Eliot Lear</t>
+          <t>v05: Changes from Greg Skinner and Eliot Lear (ISE)</t>
+          <t>v06: More changes from the ISE</t>
+          <t>v07: More changes from the ISE</t>
           <t>v08: Misc updates from IETF review</t>
           <t>v09: Additional updates during review</t>
 		  <t>v10: Final changes from review</t>
           <t>v11: Suggestions and nits from Greg White, other nits</t>
           <t>v12: Sec 2.1 suggestions from Greg White, other nits</t>
           <t>v13: Nits from Jason Schnitzer, suggestions from Matt Mathis</t>
-		  <t>v14: Changes from Eliot Lear</t>
+		  <t>v14: More changes from the ISE</t>
 		  <t>v15: fix minor SVG nit</t>
 		  <t>v16: Another round of changes from the ISE</t>
+		  <t>v17: Final round of changes from the ISE</t>
 
-	    </section>
-	    
-	    <section title="Open Issues">
-		  <t>RFC Editor: Please remove this section before
-			 publication.</t>
 	    </section>
 	    
 	    
@@ -809,8 +763,9 @@
 	  <back>
 	    <!-- References split to informative and normative -->
 	
-	   <references title="Informative References">
+	   <references><name>Informative References</name>
 	   		<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.2884.xml"/>
+			<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.6871.xml"/>
 			<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8325.xml"/>
 			<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9330.xml"/>
 			<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9331.xml"/>
@@ -818,9 +773,8 @@
 			<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9435.xml"/>
             <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9438.xml"/>
 			<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9458.xml"/>
-		   <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-tsvwg-l4sops.xml"/>
-		   <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-tsvwg-nqb.xml"/>
-		   <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.briscoe-docsis-q-protection.xml"/>
+		    <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9956.xml"/>
+		   <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9957.xml"/>
 		   <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-ippm-responsiveness.xml"/>
 		   
 		   <reference anchor="BITAG" target="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5677705">
